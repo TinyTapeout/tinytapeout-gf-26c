@@ -22,9 +22,10 @@ reference model, and to measure what per-neuron configurability buys in accuracy
 | Digital LIF | 12-bit bit-serial LIF in the control block. It is clocked by `clk` and performs one update per `ui[7]` tick, reproducing the software model exactly. |
 | B1 bias generator | Takes its reference current from `ua[0]` or an internal reference. Five 5-bit current DACs, three 5-bit voltage DACs and a 6-bit threshold DAC. The `ua[0]` current sets the operating speed, S = 10–1000× biological real time. |
 | R1 readout | Buffers one selected node (membrane, adaptation or dendrite) onto `ua[1]` with a 400 µA source follower. It also holds the reset-voltage and detector-rail buffers. |
-| Control block | Synthesized digital macro: 3-wire configuration port, 23 bytes of write-only latches, probe decoder and the digital LIF. |
+| Control block | Synthesized digital macro: 3-wire configuration port, 24 bytes of write-only latches, probe decoder and the digital LIF. |
+| R2 additions | Bay column (S4 and AH50B on spike channels 16–17, E1 probe-only), the E2 leakage cell and the E3 synaptic-weight cell; see *R2 additions* under the register map below. |
 
-All 16 spike outputs are plain digital levels on `uo[7:0]` and `uio[7:0]`. Spike timing and counting, stimulus
+All spike outputs (channels 0–15, plus 16–17 via OUT_BANK) are plain digital levels on `uo[7:0]` and `uio[7:0]`. Spike timing and counting, stimulus
 sequencing and the LIF tick are handled off-chip by the demo board's RP2040/RP2350 (PIO).
 
 ## Pinout
@@ -39,7 +40,7 @@ sequencing and the LIF tick are handled off-chip by the demo board's RP2040/RP23
 | ui[5] | Hold (`rt_out[2]`) |
 | ui[6] | Membrane reset (`rt_out[3]`) |
 | ui[7] | Digital-LIF tick (one update per rising edge) |
-| uo[7:0] | Spikes of analog channels 0–7 |
+| uo[7:0] | OUT_BANK = 0 (reset): spikes of analog channels 0–7; OUT_BANK = 1: channels 16–23 (16 = S4, 17 = AH50B; uo[7:2] read 0) |
 | uio[5:0] | Spikes of analog channels 8–13 |
 | uio[6] | OUT_MUX = 0: digital-LIF spike; OUT_MUX = 1: channel 14 |
 | uio[7] | OUT_MUX = 0: configuration echo (shift-register MSB); OUT_MUX = 1: channel 15 |
@@ -56,9 +57,11 @@ All `uio` pins are outputs (`uio_oe` tied high). `uio_in`, `ena` and `ua[2..5]` 
 | 1, 5, 9 | F1, F2, F3 | 12 | CMP |
 | 2, 6, 10 | H1, H2, H3 | 13 | D1 |
 | 3 | AdEx | 14, 15 | AH50, AH400 |
+| 16, 17 | S4, AH50B (bay, OUT_BANK = 1) | 18–23 | none (tied low; E1 is probe-only) |
 
 **Probe select:** PROBE SEL equals the spike channel for every neuron except two. SEL = 4 shows CMP's membrane and
-SEL = 12 shows S2's (CMP and S2 swapped array positions after the control block was frozen).
+SEL = 12 shows S2's (CMP and S2 swapped array positions after the control block was frozen). SEL 16–18 (PROBE[7] = 1)
+probe the bay neurons; see *R2 additions* under the register map below.
 
 ## Register map (summary)
 
@@ -73,15 +76,64 @@ The full map, timing and bit packing are in [`docs/regmap.md`](regmap.md).
 |---|---|---|
 | 0x00–0x04 | IDAC | Eight 5-bit DAC codes (leak, refractory, synapse, D1 axial, AdEx adaptation, EL, V_reset, CMP threshold), packed as a 40-bit word, LSB first |
 | 0x05 | VDAC | 6-bit threshold reference `vth_ref` |
-| 0x06 | ANA | Group enables, D1 plateau / chain / stimulus-B steering, BIAS_EN |
-| 0x07 | PROBE | SEL (channel to probe; see the note above), SUB (membrane / secondary node / REF; the compact slots S, F, AH50 and AH400 have no secondary-node tap), PROBE_EN |
+| 0x06 | ANA | GRP_EN [3:0] (bit 0 E2 leakage reset, bit 1 E1 bias enable, bit 2 E2 node-B mid clamp, bit 3 E3 synaptic-weight enable), D1 plateau / chain / stimulus-B steering, BIAS_EN |
+| 0x07 | PROBE | SEL[3:0] and SEL[4] = bit 7 (5-bit address; see the note above), SUB (membrane / secondary node / REF; the compact slots S, F, AH50 and AH400 have no secondary-node tap; SUB = 1 at the AH50 / AH400 addresses reads E2), PROBE_EN |
 | 0x08 | MODE | `ua[0]` mode, OUT_MUX, IB_X2 (readout bias ×2), RT_EN (enables for the `ui[6:3]` pass-throughs) |
 | 0x09–0x0E | LIF | Digital LIF: enable and source, leak shift and refractory, EL, Vth, Vreset, weight |
 | 0x0F–0x16 | TRIM | 4-bit trims: H/P/CMP thresholds, D1 plateau thresholds, P leak-τ |
+| 0x17 | OUT | OUT_BANK (bit 0): `uo` = channels 0–7 (0) or 16–23 (1); `uio` is unaffected |
+| 0x18–0x1F | — | Unused; writes are ignored |
 
 **P leak-τ trim.** Code c (nibbles 14 and 15) sets that P neuron's leak current to (8 + c)/16 of the S neurons' at the
 same leak DAC code, so τ_P ≈ τ_S · 16/(8 + c). Code 8 gives τ_S, code 0 gives 2 τ_S, and code 15 gives 0.7 τ_S. On
 hot, fast silicon, keep the leak current above about 30 pA per neuron, or the range compresses.
+
+### R2 additions
+
+**Bay neurons** (a column of three compact slots outside the array). The bay taps read the membrane `vm` for any
+PROBE_SUB other than 3 (no `vr` tap); SUB = 3 still selects REF.
+
+| Neuron | PROBE SEL (PROBE[7] = 1) | Spike channel | Seen on |
+|---|---|---|---|
+| S4 (S twin, shared biases) | 16 | 16 | `uo[0]` with OUT_BANK = 1 |
+| AH50B (AH50 twin) | 17 | 17 | `uo[1]` with OUT_BANK = 1 |
+| E1 | 18 | none (probe only) | `ua[1]` (PROBE SEL 18) |
+
+**AH50B** is an axon-hillock LIF with a 50 fF membrane, the same cell as the array AH50 (slot s32, spike channel 14)
+on the shared bias lines, with no extra configuration bits.
+
+**E1** is probe-only: its spike pin is open and `spk_in[18]` is tied low, so it has no spike channel (`uo[2]` reads 0
+with OUT_BANK = 1). It is an S neuron with its own local bias leg (a fixed-bias twin of S4, for comparing a local bias against the
+shared bias lines). All its currents are ratioed from `vbp_st` (set only by `ua[0]`), EL = Vreset comes from a local
+diode stack and its threshold reference from a local diode (docs/r2/e1-fixed-bias.md). GRP_EN[1] = 0 turns the leg off
+and parks `vm` at 0 V; GRP_EN[1] = 1 lets it run. PEX at S = 100 (tt/27, ss/0, ff/85): τ_m 110 / 98 / 147 µs, t_ref
+18 / 8 / 35 µs, Vth − EL 79 / 69 / 97 mV, rheobase ≈ 150 pA; schematic 100-point MC: τ σ 9.6 %, gap σ 19 mV. Full-chip PEX (tt/27, S = 100): EL 1.42 V,
+Vth − EL 76 mV, rheobase ≈ 190 pA (the full-chip `vbp_st` sits ~7 mV higher than the block bench's), firing rates
++7–12 % vs the block. Measure the rheobase quasi-statically: a fast vm ramp picks up ~2.5 fC of detector feedback
+just below threshold and reads high (344 pA at 1 mV/µs). If E1 is dropped, the slot holds a plain S neuron and
+GRP_EN[1] does nothing.
+
+**E2** is a hold-node leakage cell with two floating ~200 fF nodes (nMOS gate caps). Node A is reset to `vreset`
+through one nMOS switch (1/0.5). Node B goes through two stacked switches; GRP_EN[2] selects whether their middle node
+is clamped to `vreset` while the cell floats (1) or floats as a plain 2-stack (0). GRP_EN[0] = 1 charges both nodes to
+`vreset`; clearing it releases them to droop. Probe addresses (PROBE_SUB = 1 of array row 3, the AH50 / AH400 slots,
+which have no SUB = 1 tap of their own): node A = SEL 11, SUB 1 (PROBE = 0x5B); node B = SEL 15, SUB 1 (PROBE = 0x5F).
+PEX (docs/r2/e2-leak.md): with `vreset` held, both nodes droop at the junction-leakage floor (tt/27 −3.3 µV/s,
+ff/85 −9 mV/s). Stepping `vreset` to 0 V (R-DAC code 0) after release makes the switch leakage visible: node B with
+the clamp off droops ~20–25 % slower than A, and with the clamp on it matches A.
+
+**E3** is a geometry-set synaptic-weight cell: two ~200 fF nodes charged by copies of the array's synapse leg
+(`vbp_syn` bias, gated by the stimulus lines `sta` / `stb` = `rt_out[0]` / `[1]`). The weight is set by the layout:
+node A has 1 unit leg on sta and 3 unit legs on stb, node B 1 unit on sta and one 3× (6 / 6.4 µm) leg on stb, so a stb
+pulse moves each node 3× as far as an sta pulse of the same length. GRP_EN[3] = 1 runs the cell; 0 turns the legs off
+and holds both nodes at `vreset`. Probe (PROBE_SUB = 1 of array row 3, the F2 / F3 slots, which have no SUB = 1 tap):
+node A = SEL 8, SUB 1 (PROBE = 0x58); node B = SEL 9, SUB 1 (PROBE = 0x59). PEX tt/27 (`vreset` 1.3 V, `vbp_syn`
+2.58 V, 10 µs pulses): sta 223 / 215 mV, stb 646 / 666 mV, ratio 2.89 / 3.10 (A / B); the leg-current ratio is 3.00–3.10
+at every corner, Monte Carlo ratio σ ≈ 11 %. The dV ratio holds only while the node stays in its linear range: trim
+`vbp_syn` (or the pulse length) per die and temperature so the stb swing stays well below the rail (at ff/85 a 10 µs
+pulse saturates the node; at ss/0 use a lower `vbp_syn` code or longer pulses).
+
+GRP_EN resets to 0: E1 off, E2 nodes floating, E2 clamp off, E3 off (nodes at `vreset`).
 
 ## How to test
 
@@ -107,7 +159,25 @@ oscilloscope or ADC reads `ua[1]`.
       that over-corrects (code 21: no firing at 1.1 × rheobase). Repeat after a large temperature change.
 6. **Run the analog neurons:** set RT_EN, drive stimulus A/B on `ui[3]`/`ui[4]` and count spikes on `uo`/`uio`. Move the
    probe to observe membranes on `ua[1]`.
-7. **Run the digital LIF:** write the LIF parameters with LIF_EN = 0, then set LIF_EN = 1. Drive `clk` and tick `ui[7]`,
+7. **R2 measurements** (expected values from the PEX benches, docs/r2/e1-fixed-bias.md and docs/r2/e2-leak.md):
+   - **E2 droop:** set GRP_EN[0] = 1 for at least 10 µs, then clear it (that is the t = 0 of the droop). Select node A
+     (PROBE = 0x1B, then 0x5B, break-before-make), sample `ua[1]` from milliseconds to seconds and take the droop rate as
+     the slope dV/dt. Repeat for node B (SEL 15) and compare A against B. With `vreset` held, both droop at the junction
+     floor (PEX: tt/27 about −3 µV/s, ff/85 about −9 mV/s; a hot-air gun or oven makes it visible). For the switch
+     leakage, step `vreset` to 0 V (R-DAC code 0) right after release: B with GRP_EN[2] = 0 (floating mid) droops
+     ~20–25 % slower than A, and with GRP_EN[2] = 1 it matches A. Keep `clk` stopped and avoid other probe or
+     configuration activity during the droop.
+   - **E1 f–I:** bias `ua[0]` for S = 100 (1 µA), set GRP_EN[1] = 1 and wait ~20 µs (vm settles to EL ≈ 1.40 V).
+     Stimulate with the global stimulus lines like the array neurons: sta (A) alone, or sta + stb (fixed weights,
+     ≈ 0.37 nA each). E1 has no spike output: probe `vm` at SEL 18 (PROBE[7] = 1) and count the sawtooth resets on `ua[1]`. τ_m: pulse
+     sta ~20 µs and fit the decay; t_ref: the flat reset segment of the sawtooth; gap: the sawtooth peak minus EL
+     (read at S = 10, where the probe lag is small). Repeat at S = 10 / 1000 and a second temperature, and compare
+     with S4 (SEL 16 / `uo[0]`) and S1–S3 on the same die.
+   - **E3 weight ratio:** set GRP_EN[3] = 1 with RT_EN on for stim A / B, select node A (PROBE = 0x58), pulse stim A
+     (`ui[3]`) for a fixed time and read the step on `ua[1]`; reset by clearing and setting GRP_EN[3] (nodes return to
+     `vreset`), then pulse stim B (`ui[4]`) for the same time. The ratio of the two steps is the geometric weight
+     (design 3). Repeat on node B (0x59). Adjust the pulse length or `vbp_syn` so the larger step stays < ~0.7 V.
+8. **Run the digital LIF:** write the LIF parameters with LIF_EN = 0, then set LIF_EN = 1. Drive `clk` and tick `ui[7]`,
    at least 48 clock cycles apart.
 
 ### Firmware rules
@@ -118,6 +188,16 @@ oscilloscope or ADC reads `ua[1]`.
   typical, 2.05 µs at ss / 0 °C).
   Enabling or disabling the D1 probe kicks D1's compartments by up to +6 / −8 mV (post-layout, ss / 0 °C; the
   two edges nearly cancel). Switch the D1 probe while D1 is at rest, not mid-measurement.
+- **Re-configure, then wait at least 1 τ (membrane time constant) before measuring.** Writing the configuration
+  kicks two neurons through their configuration lines: D1 `d1` from cfg_out[41] (≈ 6.4 mV) and AdEx `vm` from
+  cfg_out[0] / GRP_EN[0] (≈ 4.8 mV), and AdEx `vm` / `vw` from cfg_out[3] / GRP_EN[3] (≈ 3.4 / 2.9 mV). The cfg_out lines are static latches, so the kicks happen only when the
+  configuration is written, never during a measurement with the configuration held (accepted, 2026-11-26).
+- **After toggling HOLD (rt_out[2]), wait at least 1 τ before reading D1.** HOLD kicks D1 `vs` by ≈ +16 mV (on) /
+  −24 mV (off) through the in-cell coupling of `d1/hold` to D1's chain-select node (post-layout, typical 27 °C).
+- **Switch OUT_BANK only between measurements.** `uo` changes bank at once; spikes on the bank being left or
+  entered during the write are lost or seen as edges.
+- **Probe break-before-make applies to the R2 addresses too**, including PROBE[7] (SEL 16–18): write EN = 0 with the
+  old address, then EN = 0 with the new one, then EN = 1.
 - **Hold BIAS_EN = 0 while changing bias codes**, because a 5-bit code can straddle two bytes.
 - **Change digital-LIF parameters only while LIF_EN = 0**, and wait at least 3 clock cycles after clearing it.
 - **Stop `clk` during analog measurements.** The configuration latches, spike outputs and stimulus pass-throughs work
