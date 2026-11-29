@@ -1,0 +1,52 @@
+146. Printing statistics.
+
+=== tt_um_j_xu0_stepper ===
+
+        +----------Local Count, excluding submodules.
+        |        +-Local Area, excluding submodules.
+        |        | 
+     1430        - wires
+     1465        - wire bits
+      295        - public wires
+      330        - public wire bits
+        8        - ports
+       43        - port bits
+     1446    4E+04 cells
+       44   772.71   gf180mcu_fd_sc_mcu7t5v0__and2_1
+       14  307.328   gf180mcu_fd_sc_mcu7t5v0__and3_1
+       10  241.472   gf180mcu_fd_sc_mcu7t5v0__and4_1
+       19  417.088   gf180mcu_fd_sc_mcu7t5v0__aoi211_1
+      102 1.79E+03   gf180mcu_fd_sc_mcu7t5v0__aoi21_1
+        5  120.736   gf180mcu_fd_sc_mcu7t5v0__aoi221_1
+      100  1975.68   gf180mcu_fd_sc_mcu7t5v0__aoi22_1
+        2   26.342   gf180mcu_fd_sc_mcu7t5v0__buf_1
+      160  1.4E+03   gf180mcu_fd_sc_mcu7t5v0__clkinv_1
+       17 1.08E+03   gf180mcu_fd_sc_mcu7t5v0__dffq_1
+      252 1.88E+04   gf180mcu_fd_sc_mcu7t5v0__dffrnq_1
+        9  711.245   gf180mcu_fd_sc_mcu7t5v0__dffsnq_1
+       34 1.12E+03   gf180mcu_fd_sc_mcu7t5v0__mux2_2
+        2  140.493   gf180mcu_fd_sc_mcu7t5v0__mux4_1
+      170  1865.92   gf180mcu_fd_sc_mcu7t5v0__nand2_1
+       54  829.786   gf180mcu_fd_sc_mcu7t5v0__nand3_1
+       21  414.893   gf180mcu_fd_sc_mcu7t5v0__nand4_1
+      130 1.71E+03   gf180mcu_fd_sc_mcu7t5v0__nor2_1
+       33  579.533   gf180mcu_fd_sc_mcu7t5v0__nor3_1
+       28  614.656   gf180mcu_fd_sc_mcu7t5v0__nor4_1
+       16  351.232   gf180mcu_fd_sc_mcu7t5v0__oai211_1
+       78 1.37E+03   gf180mcu_fd_sc_mcu7t5v0__oai21_1
+        5  131.712   gf180mcu_fd_sc_mcu7t5v0__oai221_1
+        8  175.616   gf180mcu_fd_sc_mcu7t5v0__oai22_1
+       14  338.061   gf180mcu_fd_sc_mcu7t5v0__oai31_1
+        4   105.37   gf180mcu_fd_sc_mcu7t5v0__oai32_1
+       15  263.424   gf180mcu_fd_sc_mcu7t5v0__or2_1
+       13  285.376   gf180mcu_fd_sc_mcu7t5v0__or3_1
+        1   26.342   gf180mcu_fd_sc_mcu7t5v0__or4_1
+        3   26.342   gf180mcu_fd_sc_mcu7t5v0__tieh
+       19  166.835   gf180mcu_fd_sc_mcu7t5v0__tiel
+       15  428.064   gf180mcu_fd_sc_mcu7t5v0__xnor2_1
+       43 1.13E+03   gf180mcu_fd_sc_mcu7t5v0__xor2_1
+        6  302.938   gf180mcu_fd_sc_mcu7t5v0__xor3_1
+
+   Chip area for module '\tt_um_j_xu0_stepper': 40040.448000
+     of which used for sequential elements: 20601.952000 (51.45%)
+
