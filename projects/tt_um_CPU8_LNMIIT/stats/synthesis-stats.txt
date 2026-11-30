@@ -5,20 +5,20 @@
         +----------Local Count, excluding submodules.
         |        +-Local Area, excluding submodules.
         |        | 
-      361        - wires
-      396        - wire bits
-       88        - public wires
-      123        - public wire bits
+      367        - wires
+      402        - wire bits
+       94        - public wires
+      129        - public wire bits
         8        - ports
        43        - port bits
-      377 1.25E+04 cells
+      383 1.29E+04 cells
         6   105.37   gf180mcu_fd_sc_mcu7t5v0__and2_1
         1   21.952   gf180mcu_fd_sc_mcu7t5v0__and3_1
        25   439.04   gf180mcu_fd_sc_mcu7t5v0__aoi21_1
         1   24.147   gf180mcu_fd_sc_mcu7t5v0__aoi221_1
         7  138.298   gf180mcu_fd_sc_mcu7t5v0__aoi22_1
        23  201.958   gf180mcu_fd_sc_mcu7t5v0__clkinv_1
-       91 5.79E+03   gf180mcu_fd_sc_mcu7t5v0__dffq_1
+       97 6.18E+03   gf180mcu_fd_sc_mcu7t5v0__dffq_1
        71 2.34E+03   gf180mcu_fd_sc_mcu7t5v0__mux2_2
        16 1.12E+03   gf180mcu_fd_sc_mcu7t5v0__mux4_1
        22  241.472   gf180mcu_fd_sc_mcu7t5v0__nand2_1
@@ -39,6 +39,6 @@
        14  368.794   gf180mcu_fd_sc_mcu7t5v0__xor2_1
         2  100.979   gf180mcu_fd_sc_mcu7t5v0__xor3_1
 
-   Chip area for module '\tt_um_CPU8_LNMIIT': 12468.736000
-     of which used for sequential elements: 5793.132800 (46.46%)
+   Chip area for module '\tt_um_CPU8_LNMIIT': 12850.700800
+     of which used for sequential elements: 6175.097600 (48.05%)
 
