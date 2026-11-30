@@ -1,0 +1,9 @@
+{
+  "app": "custom_gds action",
+  "repo": "https://github.com/mattvenn/gf-433-fsk-radio",
+  "commit": "c9f55656e80d25296c8bd71b80657a6ac9f59eb0",
+  "workflow_url": "https://github.com/mattvenn/gf-433-fsk-radio/actions/runs/46414247582",
+  "project_id": 7137,
+  "sort_id": 1796040489975,
+  "analog": true
+}
