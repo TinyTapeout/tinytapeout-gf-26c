@@ -1,0 +1,72 @@
+# Tiny Tapeout project information
+project:
+  title:        "433 MHz FSK transceiver"      # Project title
+  author:       "Matt Venn"      # Your name
+  discord:      "mattvenn"      # Your discord username, for communication and automatically assigning you a Tapeout role (optional)
+  description:  "433.92 MHz 2-FSK transceiver with no inductors: SPI-tuned ring oscillator, dipole TX driver and zero-IF I/Q receiver with limiters; the RP2350 demodulates (analog on VAPWR = 3.3 V)"      # One line description of what your project does
+  language:     "Analog" # other examples include Verilog, Amaranth, VHDL, etc
+  clock_hz:     25000000       # SPI register and sigma-delta clock: 10-50 MHz works, 25 MHz recommended (docs/tx_fine_tune.md)
+
+  # How many tiles your design occupies? A single tile is about 340x160 uM.
+  tiles: "2x2"          # Valid values for analog projects: 1x2, 2x2, 3x2, 4x2
+
+  # How many analog pins does your project use?
+  analog_pins: 6        # Valid values: 0 to 6
+  uses_vapwr: true      # Set to true if your project uses the second analog power supply (VAPWR) in addition to VDPWR (3.3V)
+
+  # Your top module name must start with "tt_um_". Make it unique by including your github username:
+  top_module:  "tt_um_mattvenn_gf433_vco"
+
+  # List your project's source files here. Source files must be in ./src and you must list each source file separately, one per line:
+  source_files:        
+    - "project.v"
+
+# The pinout of your project. Leave unused pins blank. DO NOT delete or add any pins.
+# This section is for the datasheet/website. Use descriptive names (e.g., RX, TX, MOSI, SCL, SEG_A, etc.).
+pinout:
+  # Inputs
+  ui[0]: "code bit 0"
+  ui[1]: "code bit 1"
+  ui[2]: "code bit 2"
+  ui[3]: "code bit 3"
+  ui[4]: "code bit 4"
+  ui[5]: "TX enable p (out_p, ua[3])"
+  ui[6]: "TX enable n (out_n, ua[2])"
+  ui[7]: "FSK data (2-FSK: +/- the FSK_DEV register)"
+
+  # Outputs
+  uo[0]: "ck: f / 4 (gated, off after reset: CTRL.CK_EN)"
+  uo[1]: "f / 16 (27 MHz)"
+  uo[2]: "f / 64 (6.8 MHz)"
+  uo[3]: "f / 1024 (424 kHz)"
+  uo[4]: "RX q_i: in-phase limiter output (CTRL.RX_EN)"
+  uo[5]: "RX q_q: quadrature limiter output"
+  uo[6]: ""
+  uo[7]: ""
+
+  # Bidirectional pins
+  uio[0]: "SPI SCLK (in)"
+  uio[1]: "SPI MOSI (in)"
+  uio[2]: "SPI CS_n (in)"
+  uio[3]: "SPI MISO (out)"
+  uio[4]: ""
+  uio[5]: ""
+  uio[6]: ""
+  uio[7]: ""
+
+  # Analog pins - make sure to also set "analog_pins" above, else the pins won't be connected
+  ua[0]: "debug mux (DBG_SEL, one at a time): [0] RX baseband I, [1] RX baseband Q, [2] RX bias nb, [3] vctrl (also the bench override of the fine leg; 200 kOhm to GND on chip)"
+  ua[1]: "on-chip ground sense (VGND): the Kelvin reference for readings on ua[0]; do not drive"
+  ua[2]: "TX out_n: 433 MHz dipole arm (antiphase to ua[3])"
+  ua[3]: "TX out_p: 433 MHz dipole arm"
+  ua[4]: "RX in_p: 433 MHz receive dipole arm"
+  ua[5]: "RX in_n: 433 MHz receive dipole arm"
+
+# Do not change!
+yaml_version: 6
+
+# Register map (SPI mode 0, 16-bit frames: [15] 1 = read, [14:12] address, [11:0] data; docs/tx_fine_tune.md)
+#   0 MED_INT [9:0] medium DAC word (reset 512)    1 MED_FRAC [7:0] sigma-delta fraction (0)
+#   2 FSK_DEV [11:0] FSK deviation, 4.8 fixed point in DAC LSBs (0)
+#   3 CTRL [0] SD_EN [1] CK_EN [2] FSK_EN [3] FSK_INV [4] RX_EN (all 0)    4 EFF_INT [9:0] read only
+#   5 DBG_SEL [3:0] debug switches onto ua[0] (0)    7 ID = 0x433 read only
