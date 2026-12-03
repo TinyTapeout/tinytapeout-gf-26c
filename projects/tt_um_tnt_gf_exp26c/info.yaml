@@ -1,0 +1,65 @@
+# Tiny Tapeout project information
+project:
+  title:        "Random analog experiments"
+  author:       "Sylvain Munaut"
+  discord:      "246tnt"
+  description:  "Random analog experiments for GF180mcu"
+  language:     "Analog"
+  clock_hz:     0
+
+  # How many tiles your design occupies? A single tile is about 167x108 uM.
+  tiles: "1x2"
+
+  # How many analog pins does your project use?
+  analog_pins: 6
+  uses_vapwr: true
+
+  # Your top module name must start with "tt_um_". Make it unique by including your github username:
+  top_module:  "tt_um_tnt_gf_exp26c"
+  
+  # List your project's source files here. Source files must be in ./src and you must list each source file separately, one per line:
+  source_files:        
+    - "tt_um_tnt_gf_exp26c.v"
+
+# The pinout of your project. Leave unused pins blank. DO NOT delete or add any pins.
+pinout:
+  # Inputs
+  ui[0]: "PLL Mux S1"
+  ui[1]: "PLL Mux S0"
+  ui[2]: "PLL PFD ena_n"
+  ui[3]: "PLL CP ena_n"
+  ui[4]: "PLL CP trim1"
+  ui[5]: "PLL CP trim0"
+  ui[6]: "PLL CP force dn"
+  ui[7]: "PLL CP force up"
+
+  # Outputs
+  uo[0]: "PLL div mux"
+  uo[1]: "PLL div 0"
+  uo[2]: "PLL ref_fb"
+  uo[3]: "PLL lock_raw"
+  uo[4]: ""
+  uo[5]: ""
+  uo[6]: ""
+  uo[7]: ""
+
+  # Bidirectional pins
+  uio[0]: ""
+  uio[1]: "CP ena_n"
+  uio[2]: "CP trim1"
+  uio[3]: "CP trim0"
+  uio[4]: "CP force dn"
+  uio[5]: "CP force up"
+  uio[6]: "CP in up"
+  uio[7]: "CP in dn"
+
+  # Analog pins
+  ua[0]: "PLL vctrl"
+  ua[1]: "PLL 5uA bias in"
+  ua[2]: "PLL 10uA bias in"
+  ua[3]: "CP 10uA bias in"
+  ua[4]: "CP 10uA bias out"
+  ua[5]: "CP out"
+
+# Do not change!
+yaml_version: 6
