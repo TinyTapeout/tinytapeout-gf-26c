@@ -2,14 +2,15 @@
 project:
   title:        "MSK Modulator"      # Project title
   author:       "Judy Yu, Gracia Xia"      # Your name
-  discord:      ""      # Your discord username, for communication and automatically assigning you a Tapeout role (optional)
+  discord:      "judy5923, _theendisnear"      # Your discord username, for communication and automatically assigning you a Tapeout role (optional)
   description:  "Minimum Shift Keying Modulator"      # One line description of what your project does
   language:     "Analog" # other examples include SystemVerilog, Amaranth, VHDL, etc
   clock_hz:     0       # Clock frequency in Hz (or 0 if not applicable)
 
   # How many tiles your design occupies? A single tile is about 340x160 uM.
   tiles: "1x2"          # Analog tile
-  analog_pins: 1
+  analog_pins: 2
+  uses_3v3: true
 
   # Your top module name must start with "tt_um_". Make it unique by including your github username:
   top_module:  "tt_um_ece298a_msk_modulator"
@@ -23,9 +24,9 @@ project:
 # This section is for the datasheet/website. Use descriptive names (e.g., RX, TX, MOSI, SCL, SEG_A, etc.).
 pinout:
   # Inputs
-  ui[0]: "Input Stream"
+  ui[0]: "Input Data Stream"
   ui[1]: "Enable"
-  ui[2]: ""
+  ui[2]: "Analog Test (enable ramp output)"
   ui[3]: ""
   ui[4]: ""
   ui[5]: ""
@@ -33,28 +34,28 @@ pinout:
   ui[7]: ""
 
   # Outputs
-  uo[0]: "Binary"
-  uo[1]: "Binary"
-  uo[2]: "Binary"
-  uo[3]: "Binary"
-  uo[4]: "Binary"
-  uo[5]: "Thermometer"
-  uo[6]: "Thermometer"
-  uo[7]: "Thermometer"
+  uo[0]: "Output Valid"
+  uo[1]: ""
+  uo[2]: ""
+  uo[3]: ""
+  uo[4]: ""
+  uo[5]: ""
+  uo[6]: ""
+  uo[7]: ""
 
   # Bidirectional pins
-  uio[0]: "Thermometer"
-  uio[1]: "Thermometer"
-  uio[2]: "Thermometer"
-  uio[3]: "Thermometer"
+  uio[0]: ""
+  uio[1]: ""
+  uio[2]: ""
+  uio[3]: ""
   uio[4]: ""
   uio[5]: ""
   uio[6]: ""
   uio[7]: ""
 
   # Analog
-  ua[0]: "tx_out"
-  ua[1]: ""
+  ua[0]: "TX Out"
+  ua[1]: "Op-amp Vref (optional)"
   ua[2]: ""
   ua[3]: ""
   ua[4]: ""
