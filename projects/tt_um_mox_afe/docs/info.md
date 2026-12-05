@@ -26,3 +26,11 @@ integrator voltage to ua[4] for observation; keep it 0 while measuring.
 
 MOX gas sensor, reference resistor (100 kOhm / 4.7 MOhm / 47 MOhm / 1 GOhm, one per RANGE), 0.5 V bias source and a
 pulse counter (e.g. a microcontroller).
+
+## Usage rules
+
+- VBIAS (ua[2]) = 0.5 V only.
+- Change INSEL one bit at a time (never 01 <-> 10 directly).
+- Do not select INSEL = 11 (open) on RANGE 2 or 3; if it happens, power-cycle the chip.
+- ua[1] (reference) and ua[3] (leakage test) need at least 5 pF to ground on the board.
+- Never short MON (ua[4]); keep MON_EN = 0 while measuring.
