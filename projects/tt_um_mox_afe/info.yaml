@@ -1,7 +1,7 @@
 # Tiny Tapeout project information
 project:
   title:        "MOX gas-sensor readout AFE"      # Project title
-  author:       "Vipul Sharma"      # Your name
+  author:       "engrvip123"      # Your name
   discord:      ""      # Your discord username, for communication and automatically assigning you a Tapeout role (optional)
   description:  "Current-to-pulse readout front end for metal-oxide gas sensors"      # One line description of what your project does
   language:     "Analog" # other examples include Verilog, Amaranth, VHDL, etc
