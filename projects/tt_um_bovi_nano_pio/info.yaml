@@ -1,0 +1,41 @@
+project:
+  title:        "Nano PIO"
+  author:       "Daniel Bovensiepen Li"
+  discord:      ""
+  description:  "Four-pin programmable I/O sequencer with an eight-word writable program"
+  language:     "Verilog"
+  clock_hz:     10000000
+  tiles:        "1x1"
+  top_module:   "tt_um_bovi_nano_pio"
+  source_files:
+    - "project.v"
+
+pinout:
+  ui[0]: "Payload bit 0"
+  ui[1]: "Payload bit 1"
+  ui[2]: "Payload bit 2"
+  ui[3]: "Payload bit 3"
+  ui[4]: "Payload bit 4"
+  ui[5]: "Payload bit 5"
+  ui[6]: "Payload bit 6"
+  ui[7]: "Payload bit 7"
+
+  uo[0]: "Reply bit 0"
+  uo[1]: "Reply bit 1"
+  uo[2]: "Reply bit 2"
+  uo[3]: "Reply bit 3"
+  uo[4]: "Reply bit 4"
+  uo[5]: "Reply bit 5"
+  uo[6]: "Reply bit 6"
+  uo[7]: "Reply bit 7"
+
+  uio[0]: "PIO P0"
+  uio[1]: "PIO P1"
+  uio[2]: "PIO P2"
+  uio[3]: "PIO P3"
+  uio[4]: "Host ACK"
+  uio[5]: "Host REQ"
+  uio[6]: "Command bit 0"
+  uio[7]: "Command bit 1"
+
+yaml_version: 6
