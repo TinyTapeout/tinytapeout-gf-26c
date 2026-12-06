@@ -1,0 +1,9 @@
+{
+  "app": "custom_gds action",
+  "repo": "https://github.com/ecslewis/ttgf-ece298-analog-op-amp",
+  "commit": "6cf11889a7d67c1d0a31702d1fd44a3fe33d0cdb",
+  "workflow_url": "https://github.com/ecslewis/ttgf-ece298-analog-op-amp/actions/runs/47680475920",
+  "project_id": 6614,
+  "sort_id": 1796579010843,
+  "analog": true
+}
