@@ -1,8 +1,8 @@
 {
-  "app": "Tiny Tapeout main 0922544e",
-  "repo": "https://github.com/ramzxc/tiny-sparse-acc-gf180",
-  "commit": "29e9eef24df94d561beae73a75ab8cb377b5b3e9",
-  "workflow_url": "https://github.com/ramzxc/tiny-sparse-acc-gf180/actions/runs/44535232567",
+  "app": "custom_gds action",
+  "repo": "https://github.com/ramzxc/tiny-fpga-gf180",
+  "commit": "b474c025445c5002330436ec2bac6d50d9ce1437",
+  "workflow_url": "https://github.com/ramzxc/tiny-fpga-gf180/actions/runs/47657542066",
   "project_id": 6375,
   "sort_id": 1794302577009
 }
