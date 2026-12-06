@@ -11,7 +11,7 @@ project:
   tiles: "2x2"          # Valid values for analog projects: 1x2, 2x2, 3x2, 4x2
 
   # How many analog pins does your project use?
-  analog_pins: 2        # Valid values: 0 to 6  (ua[0] = DUT metered ring, ua[1] = divider tap)
+  analog_pins: 3        # Valid values: 0 to 6  (ua[0] = divider tap, ua[1] = DUT metered ring, ua[2] = ground sense)
   uses_vapwr: true      # Set to true if your project uses the second analog power supply (VAPWR) in addition to VDPWR (3.3V)
 
   # Your top module name must start with "tt_um_". Make it unique by including your github username:
@@ -25,7 +25,7 @@ project:
 # This section is for the datasheet/website. Use descriptive names (e.g., RX, TX, MOSI, SCL, SEG_A, etc.).
 pinout:
   # Inputs
-  ui[0]: "pump enable (high = run; keep low until the clock is set)"
+  ui[0]: "pump enable"
   ui[1]: ""
   ui[2]: ""
   ui[3]: ""
@@ -55,9 +55,9 @@ pinout:
   uio[7]: ""
 
   # Analog pins - make sure to also set "analog_pins" above, else the pins won't be connected
-  ua[0]: "DUT metered guard ring (hold at 0 V, meter current)"
-  ua[1]: "VOUT divider tap (VOUT x 6/193, ~1/32: 1.87 V at 60 V; ~230 kOhm source, buffer it)"
-  ua[2]: ""
+  ua[0]: "VOUT / 48 tap (output)"
+  ua[1]: "DUT guard ring current (optional)"
+  ua[2]: "ground sense (reference)"
   ua[3]: ""
   ua[4]: ""
   ua[5]: ""
