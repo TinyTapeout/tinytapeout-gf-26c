@@ -18,6 +18,8 @@ project:
   # Source files must be in ./src and you must list each source file separately, one per line.
   # Don't forget to also update `PROJECT_SOURCES` in test/Makefile.
   source_files:
+    - "GND.v"
+    - "VCC.v"
     - "gate_c.v"
     - "FDCE.v"
     - "LUT1.v"
@@ -26,11 +28,6 @@ project:
     - "LUT4.v"
     - "LUT5.v"
     - "LUT6.v"
-    - "MUXF7.v"
-    - "MUXF8.v"
-    - "CARRY4.v"
-    - "VCC.v"
-    - "GND.v"
     - "top_nenet.v"
     - "tt_um_nenet.v"
 
@@ -54,8 +51,8 @@ pinout:
   uo[3]: "dout_o[3]"
   uo[4]: "dout_o[4]"
   uo[5]: "dout_o[5]"
-  uo[6]: "free_o[6]"
-  uo[7]: "ack_o"
+  uo[6]: "dout_o[6]"
+  uo[7]: "dout_o[7]"
 
   # Bidirectional pins
   uio[0]: "dio_io[0]"
