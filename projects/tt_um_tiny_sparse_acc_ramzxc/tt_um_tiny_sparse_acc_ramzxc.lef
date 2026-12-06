@@ -8,6 +8,7 @@ END UNITS
 
 MACRO tt_um_tiny_sparse_acc_ramzxc
   CLASS BLOCK ;
+  FOREIGN tt_um_tiny_sparse_acc_ramzxc ;
   ORIGIN 0 0 ;
   SIZE 346.64 BY 160.72 ;
   SYMMETRY X Y ;
