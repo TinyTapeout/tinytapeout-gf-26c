@@ -1,0 +1,57 @@
+# Tiny Tapeout project information
+project:
+  title:        "8-bit Custom CPU"
+  author:       "Theodoros Voltsis"
+  discord:      "voltt05"
+  description:  "An 8-bit Von Neumann CPU with signed ALU, 16-byte RAM, Live/Program modes, and TinyVGA output"
+  language:     "SystemVerilog"
+  clock_hz:     25175000
+
+  # How many tiles your design occupies? A single tile is about 340x160 uM.
+  tiles: "1x1"
+
+  # Your top module name must start with "tt_um_". Make it unique by including your github username:
+  top_module:  "tt_um_theovoltsis_cpu"
+
+  # List your project's source files here.
+  source_files:
+    - "tt_um_theovoltsis_cpu.sv"
+    - "controler.sv"
+    - "alu.sv"
+    - "ram.sv"
+    - "vga_out.sv"
+
+# The pinout of your project. Leave unused pins blank. DO NOT delete or add any pins.
+pinout:
+  # Inputs (ui_in)
+  ui[0]: "sw_data[0] / sw_addr[0]"
+  ui[1]: "sw_data[1] / sw_addr[1]"
+  ui[2]: "sw_data[2] / sw_addr[2]"
+  ui[3]: "sw_data[3] / sw_addr[3]"
+  ui[4]: "sw_data[4]"
+  ui[5]: "sw_data[5]"
+  ui[6]: "sw_data[6]"
+  ui[7]: "sw_data[7]"
+
+  # Outputs (uo_out)
+  uo[0]: "Acc[0] / VGA R1"
+  uo[1]: "Acc[1] / VGA G1"
+  uo[2]: "Acc[2] / VGA B1"
+  uo[3]: "Acc[3] / VGA VSync"
+  uo[4]: "Acc[4] / VGA R0"
+  uo[5]: "Acc[5] / VGA G0"
+  uo[6]: "Acc[6] / VGA B0"
+  uo[7]: "Acc[7] / VGA HSync"
+
+  # Bidirectional pins (uio)
+  uio[0]: "Live Mode (Input: 1=Live, 0=RAM)"
+  uio[1]: "VGA Mode (Input: 1=VGA, 0=Accumulator)"
+  uio[2]: ""
+  uio[3]: "Opcode bit 0 (Input)"
+  uio[4]: "Opcode bit 1 (Input)"
+  uio[5]: "Opcode bit 2 (Input)"
+  uio[6]: "Opcode bit 3 (Input)"
+  uio[7]: "Overflow Flag (Output)"
+
+# Do not change!
+yaml_version: 6
