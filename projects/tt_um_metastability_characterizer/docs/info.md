@@ -303,24 +303,28 @@ inputs of N4 no longer turn its PMOS transistors fully off. With V_UA at 0 V N4
 is unpowered, its level shifter holds one state and bank input 11 is a
 constant: the control of the earlier revisions.
 
-**Supply.** The path from the pad to the tile is specified at less than 500 Ω.
+**Supply.** Tiny Tapeout specifies the path from an analog pad to the tile at less than 500 Ω for sky130A
+and publishes no figure for GF180; the simulations below use 500 Ω.
 The tile decouples `ua[0]` with 30 rows of capacitor cells, about 31 pF, in the
 lower part of the tile. N4 draws almost nothing on average (it switches only
 when its data changes), but while its latch hangs near balance it draws about
 1.25 mA at 3.3 V, 0.16 mA at 2.0 V and 0.02 mA at 1.5 V. Through 500 Ω, the
 decoupling holds the supply of N4 within 75 mV after 2 ns at balance at
 3.3 V (18 mV after 4 ns at 2.0 V), and the latch then resolves with a τ 0.4 %
-(1.9 %) longer than on an ideal supply (simulated). Drive `ua[0]` from a low-noise source with a
+(1.9 %) longer than on an ideal supply (simulated); from 1.6 V down to 1.2 V the
+lengthening is 1.6 % to 0.6 %. Drive `ua[0]` from a low-noise source with a
 capacitor of at least 100 nF at the board pin, and record V_UA at the pin.
 
 **Timing.** At V_UA = 3.3 V (typical corner, layout) the new
 value of N4 reaches the bank selector 1.28 ns after its capture edge starts,
 and the early sample catches it once the `ui[5]` edge comes 1.37 ns after that
-start: 0.21 ns later than for N1, the delay of the level shifter. The level
+start with rising data, 2.32 ns with falling data: 0.21 and 0.60 ns later than
+for N1, the delay of the level shifter. The level
 shifter is slower at low V_UA (from `q` to its output, schematic: 0.17 to
 0.41 ns at 3.3 V, 0.72 to 0.90 ns at 1.2 V), so the floor moves later as V_UA
-falls; find it at each V_UA with the data toggled once per trial, as for the
-other flip-flops.
+falls (rising data: 1.37 ns at 3.3 V, 1.57 ns at 2.0 V, 1.98 ns at 1.5 V;
+falling data: 2.32 ns and 2.62 ns at 3.3 V and 2.0 V); find it at each V_UA
+with the data toggled once per trial, as for the other flip-flops.
 
 To measure N4: proceed as for a bank flip-flop with `{ui[2], ui[1]}` = 11, set
 V_UA, wait a few milliseconds for the decoupling to charge, then step *t* as
